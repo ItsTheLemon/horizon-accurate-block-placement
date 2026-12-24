@@ -1,0 +1,86 @@
+id = "accurateblockplacement"
+name = "Accurate Block Placement"
+version = "1.4.9"
+authors = ["Clayborn, Flourick, KadTheHunter and contributors (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+ported_from = { id = "accurateblockplacement", version = "1.4.9+mc-26.3-26.4", license = "MIT", url = "https://github.com/hschwar/AccurateBlockPlacement-Reborn" }
+# Cloth Config's textures and language files (LGPL-3.0, src/cloth).
+namespaces = ["accurateblockplacement_cloth"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+description = "Places one block on every new spot you aim at while you hold the use button. Unofficial Horizon port of Accurate Block Placement by Clayborn, Flourick, KadTheHunter and contributors, https://github.com/KadTheHunter/AccurateBlockPlacement-Reborn."
+credits = "Original mod: Accurate Block Placement by Clayborn, Flourick, KadTheHunter and contributors, https://modrinth.com/mod/accurate-block-placement-reborn"
+homepage = "https://github.com/ItsTheLemon/horizon-accurate-block-placement"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# What the mixins need from the game: hands, hit result, key presses, startUseItem.
+[[native.module]]
+id = "client"
+file = "crates/horizon-client/src/game/blocks/stations.rs"
+name = "fnr_hit_accurateblockplacement"
+source = "src/game.rs"
+
+# MinecraftMixin.onUpdateTargetedEntityComplete (RETURN of Minecraft.pick), the pick of every frame ...
+[[native.mixin]]
+id = "pick_frame"
+target = "horizon_client::game::native_hooks::render_frame_post::Game<'_>::native_render_frame_post"
+kind = "AFTER_CALL"
+selector = "self.fire_render_frame_post"
+ordinal = 0
+require = 1
+result = "()"
+helper = "src/mixins/accurateblockplacement_pick_frame.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# ... and the pick of every tick, right before handleKeybinds.
+[[native.mixin]]
+id = "pick_tick"
+target = "horizon_client::game::remote::input::Game<'_>::remote_handle_input_body"
+kind = "HEAD"
+helper = "src/mixins/accurateblockplacement_pick_tick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# MinecraftMixin.OnDoItemUse: cancels handleKeybinds' Minecraft.startUseItem.
+[[native.mixin]]
+id = "start_use"
+target = "horizon_client::game::remote::<RemoteInputWorld as InteractionWorld>::start_use"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/accurateblockplacement_start_use.rs"
+
+# MultiPlayerGameModeMixin: the 5 tick destroyDelay of continueDestroyBlock.
+[[native.mixin]]
+id = "break_delay"
+target = "horizon_client::game::remote::mining::Game<'_>::remote_mining_body"
+kind = "RETURN"
+helper = "src/mixins/accurateblockplacement_break_delay.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "start", ty = "bool", value = "start" },
+]
+
+# ModMenuPlugin: the mod's page in Options > Mods opens the Cloth Config screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]

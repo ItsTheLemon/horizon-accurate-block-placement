@@ -8,7 +8,7 @@ A port of the Fabric mod [Accurate Block Placement](https://modrinth.com/mod/acc
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![One row of planks, placed by moving the mouse with the button held](screenshots/placed.jpg)
+![Moving the mouse quickly with right click held, without and with the mod](screenshots/compare.gif)
 
 ## Download
 
@@ -48,6 +48,9 @@ With this mod you hold the button and each new spot your crosshair reaches gets 
 ## Screenshots
 
 Taken in game with this port, on Minecraft 26.4.1.
+
+![The same movement without and with the mod](screenshots/compare.jpg)
+*The same movement without and with the mod*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*

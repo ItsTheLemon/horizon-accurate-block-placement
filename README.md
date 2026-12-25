@@ -14,6 +14,7 @@ A port of the Fabric mod [Accurate Block Placement](https://modrinth.com/mod/acc
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [1.4.9-h1](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/tag/v1.4.9-h1) | [accurateblockplacement-1.4.9-h1.hmod](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/download/v1.4.9-h1/accurateblockplacement-1.4.9-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.4.9](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/tag/v1.4.9) | [accurateblockplacement-1.4.9.hmod](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/download/v1.4.9/accurateblockplacement-1.4.9.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.4.9-26.3](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/tag/v1.4.9-26.3) | [accurateblockplacement-1.4.9-26.3.hmod](https://github.com/ItsTheLemon/horizon-accurate-block-placement/releases/download/v1.4.9-26.3/accurateblockplacement-1.4.9-26.3.hmod) |
 
